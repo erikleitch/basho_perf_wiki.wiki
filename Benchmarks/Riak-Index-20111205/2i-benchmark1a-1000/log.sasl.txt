@@ -1,0 +1,215 @@
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,sasl_safe_sup}
+             started: [{pid,<0.39.0>},
+                       {name,alarm_handler},
+                       {mfargs,{alarm_handler,start_link,[]}},
+                       {restart_type,permanent},
+                       {shutdown,2000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,sasl_safe_sup}
+             started: [{pid,<0.40.0>},
+                       {name,overload},
+                       {mfargs,{overload,start_link,[]}},
+                       {restart_type,permanent},
+                       {shutdown,2000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,sasl_sup}
+             started: [{pid,<0.38.0>},
+                       {name,sasl_safe_sup},
+                       {mfargs,
+                           {supervisor,start_link,
+                               [{local,sasl_safe_sup},sasl,safe]}},
+                       {restart_type,permanent},
+                       {shutdown,infinity},
+                       {child_type,supervisor}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,sasl_sup}
+             started: [{pid,<0.41.0>},
+                       {name,release_handler},
+                       {mfargs,{release_handler,start_link,[]}},
+                       {restart_type,permanent},
+                       {shutdown,2000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+         application: sasl
+          started_at: nonode@nohost
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,crypto_sup}
+             started: [{pid,<0.47.0>},
+                       {name,crypto_server},
+                       {mfargs,{crypto_server,start_link,[]}},
+                       {restart_type,permanent},
+                       {shutdown,2000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+         application: crypto
+          started_at: nonode@nohost
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,basho_bench_sup}
+             started: [{pid,<0.52.0>},
+                       {name,basho_bench_log},
+                       {mfargs,{basho_bench_log,start_link,[]}},
+                       {restart_type,permanent},
+                       {shutdown,5000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,basho_bench_sup}
+             started: [{pid,<0.53.0>},
+                       {name,basho_bench_stats},
+                       {mfargs,{basho_bench_stats,start_link,[]}},
+                       {restart_type,permanent},
+                       {shutdown,5000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,ibrowse_sup}
+             started: [{pid,<0.61.0>},
+                       {name,ibrowse},
+                       {mfargs,{ibrowse,start_link,[]}},
+                       {restart_type,permanent},
+                       {shutdown,2000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+         application: ibrowse
+          started_at: nonode@nohost
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,basho_bench_sup}
+             started: [{pid,<0.54.0>},
+                       {name,basho_bench_worker_1},
+                       {mfargs,
+                           {basho_bench_worker,start_link,
+                               [basho_bench_worker_1,1]}},
+                       {restart_type,permanent},
+                       {shutdown,5000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,basho_bench_sup}
+             started: [{pid,<0.64.0>},
+                       {name,basho_bench_worker_2},
+                       {mfargs,
+                           {basho_bench_worker,start_link,
+                               [basho_bench_worker_2,2]}},
+                       {restart_type,permanent},
+                       {shutdown,5000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,basho_bench_sup}
+             started: [{pid,<0.67.0>},
+                       {name,basho_bench_worker_3},
+                       {mfargs,
+                           {basho_bench_worker,start_link,
+                               [basho_bench_worker_3,3]}},
+                       {restart_type,permanent},
+                       {shutdown,5000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,basho_bench_sup}
+             started: [{pid,<0.70.0>},
+                       {name,basho_bench_worker_4},
+                       {mfargs,
+                           {basho_bench_worker,start_link,
+                               [basho_bench_worker_4,4]}},
+                       {restart_type,permanent},
+                       {shutdown,5000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,basho_bench_sup}
+             started: [{pid,<0.73.0>},
+                       {name,basho_bench_worker_5},
+                       {mfargs,
+                           {basho_bench_worker,start_link,
+                               [basho_bench_worker_5,5]}},
+                       {restart_type,permanent},
+                       {shutdown,5000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,net_sup}
+             started: [{pid,<0.78.0>},
+                       {name,erl_epmd},
+                       {mfargs,{erl_epmd,start_link,[]}},
+                       {restart_type,permanent},
+                       {shutdown,2000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,net_sup}
+             started: [{pid,<0.79.0>},
+                       {name,auth},
+                       {mfargs,{auth,start_link,[]}},
+                       {restart_type,permanent},
+                       {shutdown,2000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,net_sup}
+             started: [{pid,<0.80.0>},
+                       {name,net_kernel},
+                       {mfargs,
+                           {net_kernel,start_link,[[basho_bench,longnames]]}},
+                       {restart_type,permanent},
+                       {shutdown,2000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,kernel_sup}
+             started: [{pid,<0.77.0>},
+                       {name,net_sup_dynamic},
+                       {mfargs,
+                           {erl_distribution,start_link,
+                               [[basho_bench,longnames]]}},
+                       {restart_type,permanent},
+                       {shutdown,1000},
+                       {child_type,supervisor}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,inet_gethost_native_sup}
+             started: [{pid,<0.85.0>},{mfa,{inet_gethost_native,init,[[]]}}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,kernel_safe_sup}
+             started: [{pid,<0.84.0>},
+                       {name,inet_gethost_native_sup},
+                       {mfargs,{inet_gethost_native,start_link,[]}},
+                       {restart_type,temporary},
+                       {shutdown,1000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,basho_bench_sup}
+             started: [{pid,<0.76.0>},
+                       {name,basho_bench_measurement},
+                       {mfargs,{basho_bench_measurement,start_link,[]}},
+                       {restart_type,permanent},
+                       {shutdown,5000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+          supervisor: {local,kernel_safe_sup}
+             started: [{pid,<0.100.0>},
+                       {name,timer_server},
+                       {mfargs,{timer,start_link,[]}},
+                       {restart_type,permanent},
+                       {shutdown,1000},
+                       {child_type,worker}]
+
+=PROGRESS REPORT==== 30-Nov-2011::13:34:54 ===
+         application: basho_bench
+          started_at: 'basho_bench@den-test-06.den.basho'

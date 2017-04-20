@@ -1,0 +1,26 @@
+INFO: Net kernel started as 'basho_bench@den-test-06.den.basho'
+INFO: Starting 200.0 ms/req fixed rate worker: <0.74.0>
+INFO: Starting 200.0 ms/req fixed rate worker: <0.71.0>
+INFO: Starting 200.0 ms/req fixed rate worker: <0.68.0>
+INFO: Starting 200.0 ms/req fixed rate worker: <0.56.0>
+INFO: Starting 200.0 ms/req fixed rate worker: <0.65.0>
+INFO: Errors:[{{{query_mr,1000},{query_mr,1000}},1},
+              {{{{query_mr,1000},{query_mr,1000}},
+                {ok,"400",
+                    [{"Server",
+                      "MochiWeb/1.0 (Any of you quaids got a smint?)"},
+                     {"Date","Wed, 30 Nov 2011 20:44:03 GMT"},
+                     {"Content-Length","0"}],
+                    []}},
+               1}]
+WARN: No data for op: {memory,memory}
+WARN: No data for op: {cpu,cpu}
+WARN: No data for op: {processes,processes}
+WARN: No data for op: {filehandles,filehandles}
+INFO: Total Errors:
+INFO:   {{{query_mr,1000},{query_mr,1000}},
+         {ok,"400",
+             [{"Server","MochiWeb/1.0 (Any of you quaids got a smint?)"},
+              {"Date","Wed, 30 Nov 2011 20:44:03 GMT"},
+              {"Content-Length","0"}],
+             []}}: 1

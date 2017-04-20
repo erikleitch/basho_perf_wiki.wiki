@@ -1,0 +1,7 @@
+INFO: Net kernel started as 'basho_bench@den-test-06.den.basho'
+INFO: Starting max worker: <0.73.0>
+INFO: Starting max worker: <0.70.0>
+INFO: Starting max worker: <0.56.0>
+WARN: No data for op: {memory,memory}
+WARN: No data for op: {cpu,cpu}
+INFO: No Errors.

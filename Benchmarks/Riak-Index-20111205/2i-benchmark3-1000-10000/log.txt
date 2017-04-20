@@ -1,0 +1,14 @@
+INFO: Net kernel started as 'basho_bench@den-test-06.den.basho'
+INFO: Starting 200.0 ms/req fixed rate worker: <0.74.0>
+INFO: Starting 200.0 ms/req fixed rate worker: <0.71.0>
+INFO: Starting 200.0 ms/req fixed rate worker: <0.68.0>
+INFO: Starting 200.0 ms/req fixed rate worker: <0.65.0>
+INFO: Starting 200.0 ms/req fixed rate worker: <0.56.0>
+WARN: No data for op: {{query_pb,1000},{query_pb,1000}}
+WARN: No data for op: {{query_pb,1000},{query_pb,1000}}
+WARN: No data for op: {{query_pb,10000},{query_pb,10000}}
+WARN: No data for op: {memory,memory}
+WARN: No data for op: {cpu,cpu}
+WARN: No data for op: {processes,processes}
+WARN: No data for op: {filehandles,filehandles}
+INFO: No Errors.
