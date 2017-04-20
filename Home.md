@@ -58,7 +58,7 @@ Information about frameworks used to benchmark Riak (YCSB, basho_bench, other)<b
 <tr>
 
 <td>
-[[Profiling|https://github.com/basho/internal_wiki/wiki/Riak-Profiling]]<br>
+[[Profiling|Riak-Profiling]]<br>
 A description of work done to profile Riak<br><br>
 </td>
 
