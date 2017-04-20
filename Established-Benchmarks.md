@@ -7,11 +7,11 @@ This page is intended to collect together information about existing benchmarks 
 
 # Index
 
-* [[Benchmarks for TS1.6 Release Candidates|https://github.com/basho/internal_wiki/wiki/Ts1.6-Benchmarks]]
+* [[Benchmarks for TS1.6 Release Candidates|https://github.com/erikleitch/basho_perf_wiki/wiki/Ts1.6-Benchmarks]]
 
-* [[Benchmarks for TS1.5 Release Candidates|https://github.com/basho/internal_wiki/wiki/Ts1.5-Benchmarks]]
+* [[Benchmarks for TS1.5 Release Candidates|https://github.com/erikleitch/basho_perf_wiki/wiki/Ts1.5-Benchmarks]]
 
-* [[Benchmarks for TS1.4 Release Candidates|https://github.com/basho/internal_wiki/wiki/Ts1.4-Benchmarks]]
+* [[Benchmarks for TS1.4 Release Candidates|https://github.com/erikleitch/basho_perf_wiki/wiki/Ts1.4-Benchmarks]]
 
 * <a href=#riaktsput>RiakTS Put-Path Benchmarks</a>
 
@@ -27,7 +27,7 @@ This page is intended to collect together information about existing benchmarks 
         * <a href=#ts_latency_dataorg>Effect of data organization</a>
         * <a href=#ts_latency_wdw>Effect of w/dw</a>
 
- * [[Scalability Study for eBay|https://github.com/basho/internal_wiki/wiki/Ebay-POC]]
+ * [[Scalability Study for eBay|https://github.com/erikleitch/basho_perf_wiki/wiki/Ebay-POC]]
 
 
  * <a href=#ts_cass_compare_put>Riak TS vs Cassandra Put Path</a>
@@ -48,7 +48,7 @@ This page is intended to collect together information about existing benchmarks 
         * <a href=#kv_latency_aae>Effect of AAE</a>
         * <a href=#kv_latency_record>Effect of record pattern matching</a>
 
-    * [[RiakKV Latency Distribution Measurements|https://github.com/basho/internal_wiki/wiki/Kv-Latency-Distributions]]
+    * [[RiakKV Latency Distribution Measurements|https://github.com/erikleitch/basho_perf_wiki/wiki/Kv-Latency-Distributions]]
 
     * <a href=#sweeper_tests>Sweeper Testing</a>
     * <a href=#long_term_sweeper_tests>Long Term Sweeper Testing</a>
@@ -263,12 +263,12 @@ YCSB = {
 ```
 
 **Riak TS Results**
-[Raw Log](https://github.com/basho/internal_wiki/blob/master/benchmarks/ts_1_5-vs-cassandra/riak_ts-grid.out)
-![ts_1_5_results](https://github.com/basho/internal_wiki/raw/master/images/benchmarks/ts_vs_cass/ts_1_5_grid.png)
+[Raw Log](https://github.com/erikleitch/basho_perf_wiki/blob/master/benchmarks/ts_1_5-vs-cassandra/riak_ts-grid.out)
+![ts_1_5_results](https://github.com/erikleitch/basho_perf_wiki/raw/master/images/benchmarks/ts_vs_cass/ts_1_5_grid.png)
 
 **Cassandra Results**
-[Raw Log](https://github.com/basho/internal_wiki/blob/master/benchmarks/ts_1_5-vs-cassandra/cassandra-grid.out)
-![cass-results](https://github.com/basho/internal_wiki/raw/master/images/benchmarks/ts_vs_cass/cassgrid.png)
+[Raw Log](https://github.com/erikleitch/basho_perf_wiki/blob/master/benchmarks/ts_1_5-vs-cassandra/cassandra-grid.out)
+![cass-results](https://github.com/erikleitch/basho_perf_wiki/raw/master/images/benchmarks/ts_vs_cass/cassgrid.png)
 
 What we can determine from these results is while the difference in performance of Riak TS and Cassandra is lower at rows that contain less cells/less data, as this grows, Riak scales better and the difference in performance grows larger. Both databases experience an impact on overall through put as the amount of data written increases, as expected, but Cassandra seems to be largely impacted by a large number of cells.
 
@@ -281,7 +281,7 @@ As the results are harder to visualize at larger scan-sizes, the raw numbers are
 
 **Riak TS Query Results**
 
-![ts_1_5_query_results](https://github.com/basho/internal_wiki/raw/master/images/benchmarks/ts_vs_cass/ts-query-grid-plot.png)
+![ts_1_5_query_results](https://github.com/erikleitch/basho_perf_wiki/raw/master/images/benchmarks/ts_vs_cass/ts-query-grid-plot.png)
 
 | Thread Count | Scan Size | Throughput (Ops/s)  |
 |-------------:|----------:|--------------------:|
@@ -305,7 +305,7 @@ As the results are harder to visualize at larger scan-sizes, the raw numbers are
 
 **Cassandra Query Restuls**
 
-![cassandra_query_results](https://github.com/basho/internal_wiki/raw/master/images/benchmarks/ts_vs_cass/cassandra-query-grid-plot.png)
+![cassandra_query_results](https://github.com/erikleitch/basho_perf_wiki/raw/master/images/benchmarks/ts_vs_cass/cassandra-query-grid-plot.png)
 
 | Thread Count | Scan Size | Throughput (Ops/s)  |
 |-------------:|----------:|--------------------:|
@@ -354,7 +354,7 @@ The goal was for each query to span the same number of quanta as there were host
 
 **Riak TS Multi-Quanta Query Results**
 
-![ts_multiquanta_results](https://github.com/basho/internal_wiki/raw/master/images/benchmarks/multiquanta/multiquanta-ts.png)
+![ts_multiquanta_results](https://github.com/erikleitch/basho_perf_wiki/raw/master/images/benchmarks/multiquanta/multiquanta-ts.png)
 
 | Thread Count | Scan Size | Multi-Quanta Throughput (Ops/s) | Single-Quanta Throughput (Ops/s) |
 |-------------:|----------:|--------------------------------:|---------------------------------:|
@@ -496,19 +496,19 @@ For the sweeper tests, the following was included in the `advanced.config` file 
 The numbers above suggest that sweeper does not have a significant performance on overall performance, but to determine impact on the predictability of performance, the performance over time must be investigated. First, we wanted to compare a baseline performance test on the sweeper build performing standard Riak KV writes, with sweeper enabled performing TTL writes
 
 **2.2 Baseline - AAE Off**
-![2.2-baseline](https://github.com/basho/internal_wiki/raw/master/images/benchmarks/sweeper/2.2-baseline.png)
-![2.2-baseline-cpu](https://github.com/basho/internal_wiki/raw/master/images/benchmarks/sweeper/2.2-baseline-cpu.png)
+![2.2-baseline](https://github.com/erikleitch/basho_perf_wiki/raw/master/images/benchmarks/sweeper/2.2-baseline.png)
+![2.2-baseline-cpu](https://github.com/erikleitch/basho_perf_wiki/raw/master/images/benchmarks/sweeper/2.2-baseline-cpu.png)
 
 **Sweeper Branch - AAE Off/TTL Off (Baseline)**
-![sweeper-baseline](https://github.com/basho/internal_wiki/raw/master/images/benchmarks/sweeper/sweeper-baseline.png)
-![sweeper-baseline-cpu](https://github.com/basho/internal_wiki/raw/master/images/benchmarks/sweeper/sweeper-baseline-cpu.png)
+![sweeper-baseline](https://github.com/erikleitch/basho_perf_wiki/raw/master/images/benchmarks/sweeper/sweeper-baseline.png)
+![sweeper-baseline-cpu](https://github.com/erikleitch/basho_perf_wiki/raw/master/images/benchmarks/sweeper/sweeper-baseline-cpu.png)
 
 (EML) This was just a sanity-check that the KV2.2 branch and sweeper branch performance with AAE and TTL disabled 
 were similar, and they are -- latencies and throughput show pretty much the same amplitudes and behavior with time.  _NB: There's obviously an issue with the time-resolved collectd CPU stats and the summary printed on the CPU graphs (there's a factor of ~2 scaling somewhere), but we believe the time-resolved trace to be correct, and the point of including those is to demonstrate that the traces looks similar in both cases_
 
 **Sweeper Branch - AAE Off/TTL On**
-![sweeper-ttl](https://github.com/basho/internal_wiki/raw/master/images/benchmarks/sweeper/sweeper-ttl.png)
-![sweeper-ttl-cpu](https://github.com/basho/internal_wiki/raw/master/images/benchmarks/sweeper/sweeper-ttl-cpu.png)
+![sweeper-ttl](https://github.com/erikleitch/basho_perf_wiki/raw/master/images/benchmarks/sweeper/sweeper-ttl.png)
+![sweeper-ttl-cpu](https://github.com/erikleitch/basho_perf_wiki/raw/master/images/benchmarks/sweeper/sweeper-ttl-cpu.png)
 
 From this we can conclude that TTL does not have a significant impact on performance predictability.  
 
@@ -517,12 +517,12 @@ From this we can conclude that TTL does not have a significant impact on perform
 Additionally, we tested 2.2 AAE vs Sweeper AAE (without leveraging TTL), to determine the performance impact of sweeper itself
 
 **2.2 AAE On**
-![2.2-aae](https://github.com/basho/internal_wiki/raw/master/images/benchmarks/sweeper/2.2-aae.png)
-![2.2-aae-cpu](https://github.com/basho/internal_wiki/raw/master/images/benchmarks/sweeper/2.2-aae-cpu.png)
+![2.2-aae](https://github.com/erikleitch/basho_perf_wiki/raw/master/images/benchmarks/sweeper/2.2-aae.png)
+![2.2-aae-cpu](https://github.com/erikleitch/basho_perf_wiki/raw/master/images/benchmarks/sweeper/2.2-aae-cpu.png)
 
 **Sweeper Branch - TTL Off/AAE On**
-![sweeper-aae](https://github.com/basho/internal_wiki/raw/master/images/benchmarks/sweeper/sweeper-aae.png)
-![sweeper-aae-cpu](https://github.com/basho/internal_wiki/raw/master/images/benchmarks/sweeper/sweeper-aae-cpu.png)
+![sweeper-aae](https://github.com/erikleitch/basho_perf_wiki/raw/master/images/benchmarks/sweeper/sweeper-aae.png)
+![sweeper-aae-cpu](https://github.com/erikleitch/basho_perf_wiki/raw/master/images/benchmarks/sweeper/sweeper-aae-cpu.png)
 
 From this, we can also determine that sweeper does not hav a significant impact on performance or its predictability.
 
@@ -534,8 +534,8 @@ _Last updated 15 March 2017 by Brian McClain_
 
 A four-day test was ran on the nem-sweeper-test-build riak_ee branch to test expiry performance over time with a more realistic TTL. Keys were set to expire after 1h, and Riak was configured to run sweeper once an hour. The overall throughput resulted in **44,345 ops/s**, which when compared to the 1hour test (46,067 ops/s) only results in a 4% performance loss, which is common in longer tests and can be attributed to larger compactions being performed in the leveldb layer. In fact, speaking only from experience of previous tests on KV, this drop in performance over time is actually less than it usually is, perhaps from the fact that we're expiring keys constantly and the database never grows too large, instead of constantly growing over the course of the test.
 
-![sweeper_4d_cpu](https://github.com/basho/internal_wiki/blob/master/images/benchmarks/sweeper/4d_cpu.png)
-![sweeper_4d_disk](https://github.com/basho/internal_wiki/blob/master/images/benchmarks/sweeper/4d_disk.png)
+![sweeper_4d_cpu](https://github.com/erikleitch/basho_perf_wiki/blob/master/images/benchmarks/sweeper/4d_cpu.png)
+![sweeper_4d_disk](https://github.com/erikleitch/basho_perf_wiki/blob/master/images/benchmarks/sweeper/4d_disk.png)
 
 # <a name="listbucket_221">List Bucket Testing against Riak 2.2.1</a>
 _Last updated 10 March 2017 by Brian McClain_
@@ -548,10 +548,10 @@ _Last updated 10 March 2017 by Brian McClain_
 The tests were performed against the 2.2.1 tag of riak_ee and the "bmm_multibucket" branch of riak_ee, using the "bmm_multibucket" branch of basho_bench. A modification to basho_bench was made to add a "bucket_count" parameter, which would evenly spread writes across the specified number of buckets. Then, an operation was added to basho_bench named "listbuckets" that simply called the list bucket operation.
 
 **Riak 2.2.1 Mean List Bucket Latency**
-![Riak 2.2.1 Mean List Bucket Latency](https://github.com/basho/internal_wiki/blob/3582546cee49d971284dcf6a39fd78018f675a11/images/benchmarks/listbuckets/2-2-1_mean.png) 
+![Riak 2.2.1 Mean List Bucket Latency](https://github.com/erikleitch/basho_perf_wiki/blob/3582546cee49d971284dcf6a39fd78018f675a11/images/benchmarks/listbuckets/2-2-1_mean.png) 
 
 **Patched Version Mean List Bucket Latency**
-![Patched Version Mean List Bucket Latency](https://github.com/basho/internal_wiki/blob/3582546cee49d971284dcf6a39fd78018f675a11/images/benchmarks/listbuckets/patch_mean.png)
+![Patched Version Mean List Bucket Latency](https://github.com/erikleitch/basho_perf_wiki/blob/3582546cee49d971284dcf6a39fd78018f675a11/images/benchmarks/listbuckets/patch_mean.png)
 
 The above results do indeed agree with the micro-benchmarks of the patch that the performance of list buckets now not only scales with bucket count rather than key count and bucket size (as was the case with the unpatched 2.2.1) but the performance is overall better, and raises the threshold in which the performance of list buckets is unadvised to use in production. 
 
