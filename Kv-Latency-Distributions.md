@@ -127,6 +127,7 @@ Those confidence intervals are the generalization of the Gaussian
 intervals encompassing 1, 2 and 3-standard deviations about the mean,
 but for arbitrary asymmetric distributions.
 
+<a name="kvputlatencyfull"></a>
 ### Latencies vs object size, Normal buckets, Nval = 1 ###
 
 With all that in mind, we can draw some conclusions from these tests.
