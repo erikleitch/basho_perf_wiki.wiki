@@ -1,21 +1,32 @@
+## Index
+
+* <a ref=#build>Build Instructions</a>
+* <a ref=#arch>Architectural Details</a>
+* <a ref=#instr>Running Instructions</a>
+
+<a name=build></a>
 ## Build Instructions
 
-Two simple erlang modules are provided.  If erlang (`erlc`) is on your system, you should just be able to type `make`.
+Two simple erlang modules are provided.  If erlang (i.e., `erlc`) is
+on your system, you should just be able to type `make`.
 
-## Implementation Details
+<a name=arch></a>
+## Architectural Details
 
 The idea was to implement each elevator as an independent state
 machine, with four possible states:
 
 * IDLE:
 
-  Sitting around waiting for requests
+  Sitting around waiting for requests.  In this state, we transition
+  to one of the following when a new request is detected:
 
 * MOVING_ACCEPT:
 
   Moving to a requested floor, and accepting additional requests for
-  same-direction travel along the way, since the requestor requested a
-  direction in the direction that we have to travel to get there.
+  same-direction travel along the way, since the requestor requested
+  an onward direction in the direction that we have to travel to get
+  there anyway.
 
   At each step of the simulation, while in MOVING_ACCEPT state, the
   elevator can reevaluate the next target.
@@ -74,6 +85,17 @@ It allows motion requests or status requests to come in at any time,
 but just passively puts requests on a queue, only inspecting them as
 appropriate as the simulation is stepped.
 
+The codebase provides a server (`elserv`, see below) that spawns
+multiple elevators (as many as you like).  I ran out of time before I
+could make the multiple instances do anything interesting -- for
+example, I provide a per-elevator request interface below, but could
+easily have the server check all elevators to automatically decide
+which to send a given request to, either via some simple algorithm
+(like request queue length), or something more sophisticated (like
+having each elevator estimate it's time-to-service for the next
+request).
+
+<a name=instr></a>
 ## Running Instructions
 
 * `elfsm` provides a state machine representing a single elevator.  You shouldn't have to use this directly.
@@ -93,4 +115,34 @@ appropriate as the simulation is stepped.
 
   * `elserv:step()`
 
-    Steps the simulation by a single step.  I envisioned these as time steps
+    Steps the simulation by a single step.  I envisioned these as time
+    steps, where in my example, if moving, the elevator transitions
+    one floor per step, unless in PAUSE state, where it sits for 3
+    steps before transitioning again.
+
+  * `elserv:status(El)`
+
+    Returns a blob representing the state of the requested elevator.
+
+    For example `{el0,{2,1,4,moving_accept,{4,1}}}` means that
+    elevator 0 is currently on floor 2, moving up (1), headed for
+    floor 4.  The elevator is in `moving_accept` state, per the
+    description above, and is moving in response to the latest target
+    it chose, which was a request from floor 4 to move up (`{4,1}`).
+
+  * `elserv:allStatus()`
+
+    Same as above, but returns status for all elevators currently running.
+
+For example to run a trivial single-elevator request by hand:
+
+```
+elserv:startElevators(1).
+elserv:request(0, 4, 1).
+elserv:step(), elserv:status(0).
+elserv:step(), elserv:status(0).
+elserv:step(), elserv:status(0)...
+```
+
+I spent most of my remaining time testing behavior by hand included some trivial and not very well-conceived unit tests
+
