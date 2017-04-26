@@ -51,7 +51,7 @@ machine, with four possible states:
 
   This was meant to simulate a first-pass at how I think elevators
   should work -- we shouldn't pick up passengers wanting to go up if
-  we are on our way to pick somone up who wanted to go down in the
+  we are on our way to pick someone up who wanted to go down in the
   first place, because their terminus requests might cause us to go
   above the original requestor.
 
@@ -99,7 +99,7 @@ request).
 ## Running Instructions
 
 * `elfsm` provides a state machine representing a single elevator.  You shouldn't have to use this directly.
-* `elserv` provides a trivial server that provides a simple interface to control of mulitple elevators.
+* `elserv` provides a trivial server that provides a simple interface to control of multiple elevators.
 
   * `elserv:startElevators(Nel)`
 
@@ -144,5 +144,11 @@ elserv:step(), elserv:status(0).
 elserv:step(), elserv:status(0)...
 ```
 
-I spent most of my remaining time testing behavior by hand included some trivial and not very well-conceived unit tests
+I spent most of my remaining time testing behavior by hand, then ran
+out of time.  So I've included some trivial and not very
+well-conceived unit tests, in `elserv:unitTest1()` and
+elserv:unitTest2()`.  (They can't even be run back-to-back in the same
+erl session, since I didn't get the restart of the FSMs sorted out in
+time... oh well).
+
 
