@@ -1,8 +1,8 @@
 ## Index
 
-* <a ref=#build>Build Instructions</a>
-* <a ref=#arch>Architectural Details</a>
-* <a ref=#instr>Running Instructions</a>
+* <a href=#build>Build Instructions</a>
+* <a href=#arch>Architectural Details</a>
+* <a href=#instr>Running Instructions</a>
 
 <a name=build></a>
 ## Build Instructions
