@@ -144,11 +144,11 @@ elserv:step(), elserv:status(0).
 elserv:step(), elserv:status(0)...
 ```
 
-I spent most of my remaining time testing behavior by hand, then ran
-out of time.  So I've included some trivial and not very
-well-conceived unit tests, in `elserv:unitTest1()` and
-elserv:unitTest2()`.  (They can't even be run back-to-back in the same
-erl session, since I didn't get the restart of the FSMs sorted out in
-time... oh well).
+Apologies in advance to the tester! I spent most of my post-debugging
+time verifying behavior by hand, then ran out of time -- so I've
+included some trivial and not very well-conceived unit tests in
+`elserv:unitTest1()` and elserv:unitTest2()`.  (They can't even be run
+back-to-back in the same erl session, since I didn't get the restart
+of the FSMs sorted out in time... oh well).
 
 
